@@ -54,7 +54,7 @@ function App() {
     setLoading(true);
 
     try {
-      const endpoint = mode === 'signin' ? 'login' : 'signup';
+      const endpoint = mode === 'signin' ? 'signin' : 'signup';
       const resp = await fetch(`${API_URL}/api/${endpoint}`, {
         method: 'POST',
         headers: {
