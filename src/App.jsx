@@ -22,8 +22,20 @@ function App() {
 
   useEffect(() => {
     const boot = async () => {
-      await fetch(`${API_URL}/api/csrf/`, { credentials: 'include' });
-      const resp = await fetch(`${API_URL}/api/success/`, { credentials: 'include' });
+      await fetch(`${API_URL}/api/csrf/`, {
+        credentials: 'include',
+      });
+
+      const csrf = getCookie('csrftoken');
+      if (!csrf) {
+        console.error('❌ CSRF cookie NOT set');
+      } else {
+        console.log('✅ CSRF cookie:', csrf);
+      }
+
+      const resp = await fetch(`${API_URL}/api/success/`, {
+        credentials: 'include',
+      });
       if (resp.ok) {
         const data = await resp.json();
         setUser(data.user);
