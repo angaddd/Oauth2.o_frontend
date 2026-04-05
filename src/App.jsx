@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 
-const API_URL = import.meta.env.VITE_API_URL || '';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
 function getCookie(name) {
   const cookie = document.cookie
@@ -55,7 +55,7 @@ function App() {
 
     try {
       const endpoint = mode === 'signin' ? 'signin' : 'signup';
-      const resp = await fetch(`${API_URL}/api/${endpoint}`, {
+      const resp = await fetch(`${API_URL}/api/${endpoint}/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
